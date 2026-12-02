@@ -1,7 +1,7 @@
 """
 One place for LLM access. Use anywhere:
 
-    from tools.LLM_provider import llm_call
+    from tools.groq_provider import llm_call
     answer = llm_call("Summarise this ...")      # -> str
 
 Config (environment variables):

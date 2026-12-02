@@ -1,0 +1,25 @@
+Run the API from the repository root:
+
+    uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+Document logic
+--------------
+POST http://127.0.0.1:8000/api/documents/logic
+Content-Type: application/json
+
+Sample JSON body:
+
+    {
+      "query": "What are the key terms in the uploaded documents?"
+    }
+
+Document upload
+---------------
+POST http://127.0.0.1:8000/api/documents/upload
+Body: form-data
+
+Add one or more fields named "files". Set each field's type to File and select
+a PDF, XLSX, or XLSM file. Repeat the "files" field to upload multiple files.
+
+The API also exposes Swagger UI at http://127.0.0.1:8000/docs.
+

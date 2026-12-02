@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import create_engine
 
 import config
-from tools.LLM_provider import LLMConfigError, LLMError
+from tools.llm_provider import LLMConfigError, LLMError
 from tools.metadata_generator import MetadataGenerator, save_metadata
 
 router = APIRouter(prefix="/metadata", tags=["metadata"])

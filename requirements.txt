@@ -1,45 +1,41 @@
-# Web Framework & Server (Allows minor updates/performance fixes, prevents breaking changes)
+# Web Framework & Server
 fastapi>=0.136.0,<0.137.0
-uvicorn>=0.49.0,<0.50.0
+uvicorn[standard]>=0.49.0,<0.50.0
 
 # Protocol & Parsing
 mcp>=1.27.0,<2.0.0
+pyautogen>=0.2.35,<0.3
 pypdf>=6.13.0,<7.0.0
 python-pptx>=1.0.0,<2.0.0
 python-dotenv>=1.0.0,<2.0.0
 
 # Tokenization & Embeddings
-# Keeping tiktoken locked to 0.x because its internal tokenization behavior changes can break existing vector databases.
 tiktoken>=0.13.0,<0.14.0
 sentence-transformers>=5.5.0,<6.0.0
 
 # Math & Core Retrieval Vector Engine
-# CRITICAL: We lock the major version 2 for numpy and major 1 for faiss-cpu 
-# to ensure their pre-compiled binary wheels stay fully compatible with each other.
-numpy>=2.2.0,<2.3.0
-faiss-cpu>=1.14.0,<2.0.0
+# Using NumPy 1.x to maintain compatibility with PyAutoGen 0.2.x
+numpy>=1.26.0,<2.0.0
+faiss-cpu>=1.8.0,<2.0.0
 rank_bm25>=0.2.2,<0.3.0
 
 sqlmodel
 psycopg2-binary
 alembic
 
-# Observability / tracing (standalone SDK, no LangChain required)
+# Observability / tracing
 langsmith>=0.4.0,<0.5.0
 langchain_google_genai
 
-#excel logic requirements
-
-fastapi==0.115.*
-uvicorn[standard]==0.32.*
-python-multipart==0.0.*   # required by FastAPI for file uploads
-pandas==2.2.*
-openpyxl==3.1.*           # reads .xlsx / .xlsm
+# Excel logic requirements
+python-multipart==0.0.*    # required by FastAPI for file uploads
+pandas>=2.2.2              # compatible with numpy 1.26+ and Python 3.12
+openpyxl==3.1.*            # reads .xlsx / .xlsm
 SQLAlchemy==2.0.*
-# Only needed for tests:
+
+# Only needed for tests & extras:
 pytest>=8
 httpx==0.27.*
 laya
 groq
-python-dotenv
-python-calamine   # optional: faster .xlsx reads
+python-calamine            # optional: faster .xlsx reads
